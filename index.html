@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Medical Research Portal — Complete Researcher's Toolkit</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif;margin:0;padding:0}
+body{background:#f1f5f9;padding:12px;color:#0f172a}
+.container{max-width:1200px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h1{font-size:22px;margin-bottom:8px;color:#1e40af}
+h2{font-size:17px;margin-bottom:12px;color:#1e3a8a}
+h3{font-size:15px;margin:12px 0 8px;color:#334155}
+.sub{font-size:12px;color:#64748b;margin-bottom:12px}
+.search-box{width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:8px;font-size:15px;margin-bottom:10px}
+.search-box:focus{outline:none;border-color:#2563eb}
+.btn{padding:10px 16px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;margin:4px;display:inline-block}
+.btn-primary{background:#2563eb;color:#fff}
+.btn-secondary{background:#64748b;color:#fff}
+.btn-success{background:#16a34a;color:#fff}
+.btn-warning{background:#f59e0b;color:#fff}
+.btn-danger{background:#dc2626;color:#fff}
+.btn-ai{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff}
+.btn-tech{background:linear-gradient(135deg,#0891b2,#06b6d4);color:#fff}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.grid{display:grid;gap:10px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.db-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:8px;padding:12px;transition:all .2s;position:relative}
+.db-card:hover{border-color:#2563eb;transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,99,235,.15)}
+.db-card h4{font-size:13px;margin-bottom:4px;color:#1e40af}
+.db-card p{font-size:10px;color:#64748b;margin-bottom:6px;min-height:24px}
+.db-card a{display:inline-block;padding:6px 12px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;font-size:11px;font-weight:600;margin:2px}
+.db-card a:hover{background:#1e40af}
+.db-card a.search-link{background:#16a34a}
+.if-badge{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px}
+.if-badge.high{background:#16a34a}
+.if-badge.medium{background:#f59e0b}
+.region{background:#eff6ff;border-left:4px solid #2563eb;padding:12px;margin:12px 0;border-radius:0 8px 8px 0}
+.region-title{font-weight:700;color:#1e40af;margin-bottom:8px;font-size:13px}
+.filter-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filter-tab{padding:6px 14px;background:#e2e8f0;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600;border:0}
+.filter-tab.active{background:#2563eb;color:#fff}
+.result{background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:12px;margin:8px 0}
+.result h4{color:#166534;margin-bottom:4px;font-size:14px}
+.result p{font-size:12px;color:#334155;margin-bottom:6px}
+.result a{color:#2563eb;text-decoration:none;font-weight:600;font-size:12px}
+textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;min-height:80px;font-family:inherit}
+.review-section{background:#fff;border:2px solid #e2e8f0;border-radius:8px;padding:14px;margin:10px 0}
+.review-section h4{color:#1e3a8a;margin-bottom:8px;font-size:14px}
+.review-section ol,.review-section ul{margin-left:18px;font-size:12px;line-height:1.8}
+.verified{color:#16a34a;font-weight:700;font-size:10px}
+.new-badge{background:#dc2626;color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:700;margin-left:4px}
+.hot-badge{background:#f59e0b;color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:700;margin-left:4px}
+input[type="text"],input[type="number"]{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;margin-bottom:6px}
+.report-output{background:#fff;border:2px solid #2563eb;border-radius:8px;padding:20px;margin:12px 0;font-size:13px;line-height:1.6;max-height:600px;overflow-y:auto}
+.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+.tab{padding:8px 14px;background:#f1f5f9;border-radius:8px 8px 0 0;cursor:pointer;font-size:11px;font-weight:600;border:0}
+.tab.active{background:#2563eb;color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.template-box{background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b;border-radius:8px;padding:16px;margin:12px 0}
+.template-box h4{color:#92400e;margin-bottom:8px}
+.template-box pre{background:#fff;padding:12px;border-radius:6px;font-size:11px;overflow-x:auto;white-space:pre-wrap}
+.checklist{background:#f0fdf4;border:2px solid #16a34a;border-radius:8px;padding:16px;margin:12px 0}
+.checklist h4{color:#166534;margin-bottom:10px}
+.checklist ul{list-style:none;margin-left:0}
+.checklist li{padding:6px 0;border-bottom:1px solid #d1fae5;font-size:12px}
+.checklist li:before{content:"☐ ";color:#16a34a;font-weight:700}
+.checklist li.done:before{content:"✓ ";color:#16a34a}
+.layman-box{background:linear-gradient(135deg,#dbeafe,#bfdbfe);border:2px solid #2563eb;border-radius:8px;padding:16px;margin:12px 0}
+.layman-box h4{color:#1e3a8a;margin-bottom:8px}
+.innovation-box{background:linear-gradient(135deg,#fae8ff,#f5d0fe);border:2px solid #a855f7;border-radius:8px;padding:16px;margin:12px 0}
+.innovation-box h4{color:#6b21a8;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="card" style="text-align:center;background:linear-gradient(135deg,#1e40af,#7c3aed);color:#fff">
+  <h1 style="color:#fff">🎓 Global Medical Research Portal</h1>
+  <p class="sub" style="color:#e0e7ff">Complete Researcher's Toolkit • IP Clearance • Publishing • Viva • Innovation Hub</p>
+  <p class="sub" style="color:#fde68a;font-weight:600">🌟 For Researchers, Entrepreneurs, Startups & Every Human Being</p>
+</div>
+
+<!-- MAIN TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showMainTab('search',this)">🔍 Search</button>
+  <button class="tab" onclick="showMainTab('journals',this)">📚 Journals+IF</button>
+  <button class="tab" onclick="showMainTab('ai',this)">🤖 AI/Tech</button>
+  <button class="tab" onclick="showMainTab('trials',this)">🧪 Trials</button>
+  <button class="tab" onclick="showMainTab('ip',this)">⚖️ IP/Copyright</button>
+  <button class="tab" onclick="showMainTab('publish',this)">📝 Publishing</button>
+  <button class="tab" onclick="showMainTab('viva',this)">🎤 Viva/Defense</button>
+  <button class="tab" onclick="showMainTab('extract',this)">📊 Extract</button>
+  <button class="tab" onclick="showMainTab('templates',this)">📋 Templates</button>
+  <button class="tab" onclick="showMainTab('layman',this)">👤 Layman's Guide</button>
+  <button class="tab" onclick="showMainTab('innovation',this)">🚀 Innovation Hub</button>
+  <button class="tab" onclick="showMainTab('checklist',this)">✅ Checklists</button>
+</div>
+
+<!-- ============ TAB: SEARCH ============ -->
+<div id="tab-search" class="tab-content active">
+<div class="card">
+  <h2>🔍 Unified Journal Search</h2>
+  <input type="text" id="searchInput" class="search-box" placeholder="Search across all databases">
+  <button class="btn btn-primary" onclick="executeSearch()">🔎 Search</button>
+  <button class="btn btn-ai" onclick="searchAllDatabases()">🌐 Search ALL</button>
+  <div id="searchResults"></div>
+</div>
+</div>
+
+<!-- ============ TAB: JOURNALS WITH IMPACT FACTOR ============ -->
+<div id="tab-journals" class="tab-content">
+
+<div class="card">
+  <h2>⭐ Top Medical Journals (With Impact Factor)</h2>
+  <p class="sub">IF = Impact Factor (2024). Higher IF = More prestigious</p>
+  <div class="grid grid-4">
+    <div class="db-card"><span class="if-badge high">IF: 176</span><h4>NEJM <span class="verified">✓</span></h4><p>New England J Medicine</p><a href="https://www.nejm.org/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 163</span><h4>The Lancet <span class="verified">✓</span></h4><p>Medical journal</p><a href="https://www.thelancet.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 158</span><h4>JAMA <span class="verified">✓</span></h4><p>AMA journal</p><a href="https://jamanetwork.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 97</span><h4>BMJ <span class="verified">✓</span></h4><p>British Medical</p><a href="https://www.bmj.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 64</span><h4>Nature Medicine <span class="verified">✓</span></h4><p>Nature medical</p><a href="https://www.nature.com/nm/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 58</span><h4>Science Translational <span class="verified">✓</span></h4><p>Translational research</p><a href="https://www.science.org/journal/stm" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 52</span><h4>Annals Internal Med <span class="verified">✓</span></h4><p>Internal medicine</p><a href="https://www.acponline.org/journals/annals" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 47</span><h4>PLOS Medicine <span class="verified">✓</span></h4><p>Open access</p><a href="https://journals.plos.org/plosmedicine/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 28</span><h4>BMC Medicine <span class="verified">✓</span></h4><p>Open access</p><a href="https://bmcmed.biomedcentral.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 12</span><h4>PLOS ONE <span class="verified">✓</span></h4><p>Mega journal</p><a href="https://journals.plos.org/plosone/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 8</span><h4>BMJ Open <span class="verified">✓</span></h4><p>Open access</p><a href="https://bmjopen.bmj.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge">IF: 5</span><h4>Frontiers in Medicine <span class="verified">✓</span></h4><p>Open access</p><a href="https://www.frontiersin.org/journals/medicine" target="_blank">Visit</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🦴 Physiotherapy & Rehabilitation Journals</h2>
+  <div class="grid grid-4">
+    <div class="db-card"><span class="if-badge high">IF: 18</span><h4>JOSPT <span class="verified">✓</span></h4><p>Orthopaedic & Sports PT</p><a href="https://www.jospt.org/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 12</span><h4>Physiotherapy Journal <span class="verified">✓</span></h4><p>Official CSP</p><a href="https://www.physiotherapyjournal.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 8</span><h4>PTJ <span class="verified">✓</span></h4><p>Physical Therapy (APTA)</p><a href="https://academic.oup.com/ptj" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 7</span><h4>Musculoskeletal Sci & Practice <span class="verified">✓</span></h4><p>Manual therapy</p><a href="https://www.journals.elsevier.com/musculoskeletal-science-and-practice" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 6</span><h4>Clinical Rehabilitation <span class="verified">✓</span></h4><p>SAGE</p><a href="https://journals.sagepub.com/home/cre" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 5</span><h4>Archives of Physiotherapy <span class="verified">✓</span></h4><p>BMC</p><a href="https://physiotherapy-research.biomedcentral.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge">IF: 4</span><h4>European J Physiotherapy <span class="verified">✓</span></h4><p>Taylor & Francis</p><a href="https://www.tandfonline.com/toc/ipyp20/current" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge">IF: 3</span><h4>Indian J Physiotherapy <span class="verified">✓</span></h4><p>Indian Assoc</p><a href="https://www.IndianJPhysiotherapy.com/" target="_blank">Visit</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🌏 Regional Journals</h2>
+  <div class="region"><div class="region-title">🇮🇳 INDIA</div><div class="grid grid-4">
+    <div class="db-card"><span class="if-badge medium">IF: 9</span><h4>Indian J Med Res <span class="verified">✓</span></h4><p>ICMR</p><a href="https://www.ijmr.org.in/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge">IF: 4</span><h4>Indian J Physiotherapy <span class="verified">✓</span></h4><p>IAP</p><a href="https://www.IndianJPhysiotherapy.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge">IF: 3</span><h4>NIScPR Journals <span class="verified">✓</span></h4><p>Science Communication</p><a href="https://nopr.niscair.res.in/" target="_blank">Visit</a></div>
+  </div></div>
+</div>
+</div>
+
+<!-- ============ TAB: AI & TECH ============ -->
+<div id="tab-ai" class="tab-content">
+<div class="card" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);border:2px solid #a855f7">
+  <h2>🤖 AI & Digital Health Journals</h2>
+  <div class="grid grid-4">
+    <div class="db-card"><span class="if-badge high">IF: 15</span><h4>npj Digital Medicine <span class="verified">✓</span><span class="hot-badge">TOP</span></h4><p>Nature partner</p><a href="https://www.nature.com/npjdigitalmed/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 36</span><h4>Lancet Digital Health <span class="verified">✓</span><span class="hot-badge">TOP</span></h4><p>Digital health</p><a href="https://www.thelancet.com/journals/landig/home" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 22</span><h4>JMIR <span class="verified">✓</span><span class="hot-badge">TOP</span></h4><p>Medical Internet Research</p><a href="https://www.jmir.org/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge high">IF: 12</span><h4>JAMIA <span class="verified">✓</span></h4><p>Medical Informatics</p><a href="https://academic.oup.com/jamia" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 8</span><h4>AI in Medicine <span class="verified">✓</span></h4><p>Elsevier</p><a href="https://www.journals.elsevier.com/artificial-intelligence-in-medicine" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 7</span><h4>PLOS Digital Health <span class="verified">✓</span></h4><p>Open access</p><a href="https://journals.plos.org/digitalhealth/" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge medium">IF: 6</span><h4>Frontiers Digital Health <span class="verified">✓</span></h4><p>Open access</p><a href="https://www.frontiersin.org/journals/digital-health" target="_blank">Visit</a></div>
+    <div class="db-card"><span class="if-badge">IF: 5</span><h4>JMIR AI <span class="verified">✓</span><span class="new-badge">NEW</span></h4><p>AI in health</p><a href="https://ai.jmir.org/" target="_blank">Visit</a></div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: TRIALS ============ -->
+<div id="tab-trials" class="tab-content">
+<div class="card" style="background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b">
+  <h2>🧪 Clinical Trial Registries</h2>
+  <div class="grid grid-4">
+    <div class="db-card"><h4>ClinicalTrials.gov <span class="verified">✓</span><span class="hot-badge">TOP</span></h4><p>US NIH</p><a href="https://clinicaltrials.gov/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>WHO ICTRP <span class="verified">✓</span></h4><p>International</p><a href="https://trialsearch.who.int/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>CTRI India <span class="verified">✓</span></h4><p>Indian registry</p><a href="https://ctri.nic.in/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>EU CTR <span class="verified">✓</span></h4><p>European Union</p><a href="https://www.clinicaltrialsregister.eu/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>ISRCTN <span class="verified">✓</span></h4><p>UK registry</p><a href="https://www.isrctn.com/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>UMIN-CTR <span class="verified">✓</span></h4><p>Japan</p><a href="https://center6.umin.ac.jp/ctr/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>ChiCTR <span class="verified">✓</span></h4><p>China</p><a href="https://www.chictr.org.cn/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>PROSPERO <span class="verified">✓</span><span class="hot-badge">KEY</span></h4><p>Systematic reviews</p><a href="https://www.crd.york.ac.uk/prospero/" target="_blank">Visit</a></div>
+    <div class="db-card"><h4>PEDro <span class="verified">✓</span><span class="hot-badge">KEY</span></h4><p>Physiotherapy trials</p><a href="https://pedro.org.au/" target="_blank">Visit</a></div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: IP/COPYRIGHT (NEW!) ============ -->
+<div id="tab-ip" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#fef2f2,#fecaca);border:2px solid #dc2626">
+  <h2>⚖️ Intellectual Property & Copyright Clearance</h2>
+  <p class="sub">Templates and guidelines for using published research ethically and legally</p>
+
+  <div class="review-section">
+    <h4>📋 Copyright Clearance Request Template</h4>
+    <div class="template-box">
+      <pre>
+SUBJECT: Request for Permission to Use Published Research
+
+Dear [Publisher/Author Name],
+
+I am writing to request permission to use the following published work:
+
+ARTICLE DETAILS:
+- Title: [Full article title]
+- Authors: [Author names]
+- Journal: [Journal name]
+- Volume/Issue/Pages: [Vol(Issue):Pages]
+- DOI: [DOI number]
+- Publication Date: [Date]
+
+INTENDED USE:
+- Purpose: [Research/Education/Commercial/Non-profit]
+- Type of use: [Reproduce/Adapt/Translate/Distribute]
+- Portion to be used: [Abstract/Full article/Figures/Tables/Data]
+- Distribution method: [Print/Digital/Presentation/Publication]
+- Expected audience size: [Number]
+- Duration of use: [Time period]
+
+REQUESTER DETAILS:
+- Name: [Your name]
+- Affiliation: [Institution/Organization]
+- Contact: [Email/Phone]
+- Project: [Project name if applicable]
+
+I confirm that:
+✓ Proper attribution will be given
+✓ Use complies with fair use/fair dealing principles
+✓ No commercial gain without separate agreement
+✓ Original work will not be altered without permission
+
+Please let me know:
+1. If permission is granted
+2. Any fees or conditions
+3. Required attribution format
+4. Any restrictions
+
+Thank you for your consideration.
+
+Sincerely,
+[Your Name]
+[Date]
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('copyright')">📋 Copy Template</button>
+      <button class="btn btn-success" onclick="downloadTemplate('copyright','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Fair Use/Fair Dealing Checklist</h4>
+    <div class="checklist">
+      <h4>Before Using Published Work, Verify:</h4>
+      <ul>
+        <li>Purpose is educational, research, or non-commercial</li>
+        <li>Using only necessary portion (not entire work)</li>
+        <li>Proper citation and attribution included</li>
+        <li>No significant market harm to original work</li>
+        <li>Work is transformative (added value/commentary)</li>
+        <li>Checked if work is under Creative Commons license</li>
+        <li>Verified if work is in public domain</li>
+        <li>Contacted copyright holder if uncertain</li>
+        <li>Documented permission if obtained</li>
+        <li>Complied with journal's specific reuse policies</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Creative Commons License Guide</h4>
+    <div class="layman-box">
+      <h4>What Each License Means (Simple Terms):</h4>
+      <ul style="margin-left:18px;line-height:2;font-size:12px">
+        <li><b>CC BY:</b> Use freely, just give credit</li>
+        <li><b>CC BY-SA:</b> Use freely, give credit, share alike</li>
+        <li><b>CC BY-NC:</b> Use for non-commercial, give credit</li>
+        <li><b>CC BY-NC-SA:</b> Non-commercial, give credit, share alike</li>
+        <li><b>CC BY-ND:</b> Use but don't modify, give credit</li>
+        <li><b>CC BY-NC-ND:</b> Non-commercial, no changes, give credit</li>
+        <li><b>CC0:</b> Public domain - use however you want</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Data Usage Agreement Template</h4>
+    <div class="template-box">
+      <pre>
+DATA USAGE AGREEMENT
+
+This agreement is between:
+Data Provider: [Name/Institution]
+Data Recipient: [Your Name/Institution]
+
+DATA DESCRIPTION:
+- Dataset name: [Name]
+- Source: [Source/Repository]
+- Date accessed: [Date]
+- DOI/URL: [Link]
+
+PERMITTED USE:
+✓ Research purposes only
+✓ Non-commercial use
+✓ Proper attribution required
+✓ No redistribution without permission
+✓ Compliance with original data license
+
+RESTRICTIONS:
+✗ No commercial use without separate agreement
+✗ No use for illegal activities
+✗ No misrepresentation of data
+✗ No removal of attribution
+
+ATTRIBUTION REQUIREMENT:
+"When using this data, cite: [Full citation]"
+
+TERM:
+This agreement is valid for [X years] from date of access.
+
+TERMINATION:
+Either party may terminate with 30 days written notice.
+Upon termination, all data copies must be destroyed.
+
+SIGNATURES:
+Data Provider: _________________ Date: _______
+Data Recipient: _________________ Date: _______
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('data')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('data','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Image/Figure Reuse Permission Template</h4>
+    <div class="template-box">
+      <pre>
+REQUEST FOR PERMISSION TO REUSE FIGURE/IMAGE
+
+Dear [Copyright Holder],
+
+I request permission to reuse the following figure/image:
+
+FIGURE DETAILS:
+- Figure number: [e.g., Figure 3]
+- Caption: [Full caption]
+- Source article: [Title]
+- Authors: [Author names]
+- Journal: [Journal, Vol, Issue, Pages, Year]
+- DOI: [DOI]
+
+INTENDED USE:
+- In my work titled: [Your work title]
+- Type: [Thesis/Journal article/Book/Presentation]
+- Publisher: [If applicable]
+- Distribution: [Print/Digital/Both]
+- Audience: [Academic/General/Students]
+- Commercial: [Yes/No]
+
+ATTRIBUTION:
+I will provide full attribution as:
+"Reprinted/adapted with permission from [Ref]. Copyright [Year], [Publisher]."
+
+Please confirm:
+1. Permission granted (Yes/No)
+2. Any fees required
+3. Exact attribution text required
+4. Any modifications allowed
+
+Thank you,
+[Your Name]
+[Contact]
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('figure')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('figure','txt')">📥 Download</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: PUBLISHING GUIDE (NEW!) ============ -->
+<div id="tab-publish" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);border:2px solid #2563eb">
+  <h2>📝 Publishing Guide & Journal Selection</h2>
+  <p class="sub">Step-by-step guide to publish your research in the right journal</p>
+
+  <div class="review-section">
+    <h4>🎯 Step 1: Choose the Right Journal</h4>
+    <div class="layman-box">
+      <h4>How to Pick Your Journal (Simple Guide):</h4>
+      <ol style="margin-left:18px;line-height:2;font-size:12px">
+        <li><b>Check your references:</b> Where did you cite most? That's your target</li>
+        <li><b>Match your topic:</b> Journal scope must fit your research</li>
+        <li><b>Check Impact Factor:</b> Higher IF = harder to get in, more prestige</li>
+        <li><b>Consider audience:</b> Who needs to read your work?</li>
+        <li><b>Check publication speed:</b> Some journals take 6+ months</li>
+        <li><b>Open access vs subscription:</b> OA = you pay, anyone can read</li>
+        <li><b>Check acceptance rate:</b> Top journals accept only 5-10%</li>
+        <li><b>Verify indexing:</b> Must be in PubMed/Scopus/Web of Science</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Journal Selection Checklist</h4>
+    <div class="checklist">
+      <ul>
+        <li>Journal scope matches my research topic</li>
+        <li>Journal is indexed in major databases (PubMed/Scopus)</li>
+        <li>Impact Factor is appropriate for my work quality</li>
+        <li>Publication timeline fits my needs</li>
+        <li>Article processing charges (APC) are affordable</li>
+        <li>Journal has good reputation (not predatory)</li>
+        <li>Target audience will read this journal</li>
+        <li>Journal accepts my study type (RCT/Review/Case)</li>
+        <li>Checked recent issues for similar topics</li>
+        <li>Verified journal is not on predatory list</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Manuscript Preparation Template</h4>
+    <div class="template-box">
+      <pre>
+MANUSCRIPT STRUCTURE (IMRaD Format)
+
+TITLE PAGE:
+- Title: [Clear, concise, informative]
+- Authors: [Full names, affiliations]
+- Corresponding author: [Name, email, phone]
+- Word count: [Abstract: 250, Main: 3000-5000]
+- Keywords: [5-7 MeSH terms]
+
+ABSTRACT (Structured):
+- Background: [2-3 sentences - why this study?]
+- Methods: [3-4 sentences - what did you do?]
+- Results: [4-5 sentences - what did you find?]
+- Conclusion: [2-3 sentences - what does it mean?]
+
+MAIN TEXT:
+1. INTRODUCTION (500-800 words)
+   - What is the problem?
+   - What is known?
+   - What is unknown (gap)?
+   - What is your aim/hypothesis?
+
+2. METHODS (800-1500 words)
+   - Study design (RCT/Cohort/etc.)
+   - Participants (inclusion/exclusion)
+   - Intervention/Exposure
+   - Outcomes (primary/secondary)
+   - Statistical analysis
+   - Ethics approval & consent
+
+3. RESULTS (800-1200 words)
+   - Participant flow (CONSORT diagram)
+   - Baseline characteristics (Table 1)
+   - Main outcomes (with statistics)
+   - Secondary outcomes
+   - Adverse events
+   - Use figures/tables wisely
+
+4. DISCUSSION (1000-1500 words)
+   - Summary of key findings
+   - Comparison with existing literature
+   - Strengths of study
+   - Limitations (be honest!)
+   - Implications for practice/research
+   - Conclusion (don't overstate)
+
+REFERENCES:
+- Use reference manager (Zotero/EndNote/Mendeley)
+- Follow journal's citation style
+- Include 30-50 recent, relevant references
+
+FIGURES & TABLES:
+- Each on separate page
+- Clear legends
+- High resolution (300 DPI for images)
+- Self-explanatory (reader shouldn't need text)
+
+SUPPLEMENTARY MATERIAL:
+- Additional tables/figures
+- Detailed methods
+- Raw data (if required)
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('manuscript')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('manuscript','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Cover Letter Template</h4>
+    <div class="template-box">
+      <pre>
+[Date]
+
+Editor-in-Chief
+[Journal Name]
+
+Dear Editor,
+
+We are pleased to submit our manuscript entitled "[Title]" for consideration 
+for publication in [Journal Name].
+
+BRIEF SUMMARY:
+[2-3 sentences about what you did and found]
+
+NOVELTY & SIGNIFICANCE:
+[Why is this important? What gap does it fill?]
+
+FIT WITH JOURNAL:
+[Why is this journal the right home for this work?]
+
+STATEMENTS:
+✓ This manuscript is original and not under consideration elsewhere
+✓ All authors have approved the final version
+✓ All authors meet ICMJE authorship criteria
+✓ Conflicts of interest: [None / Describe]
+✓ Funding: [Source or "None"]
+✓ Ethics approval: [Committee name, reference number]
+✓ Patient consent: [Obtained / Not applicable]
+
+SUGGESTED REVIEWERS (if required):
+1. [Name, Institution, Email, Expertise]
+2. [Name, Institution, Email, Expertise]
+3. [Name, Institution, Email, Expertise]
+
+We believe this work will be of interest to your readers because [reason].
+
+Thank you for considering our submission.
+
+Sincerely,
+[Corresponding Author Name]
+[Affiliation]
+[Email]
+[Phone]
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('cover')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('cover','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Peer Review Response Template</h4>
+    <div class="template-box">
+      <pre>
+RESPONSE TO REVIEWERS
+
+Manuscript ID: [Number]
+Title: [Title]
+
+Dear Editor and Reviewers,
+
+We thank you for the constructive feedback. We have addressed all comments 
+and revised the manuscript accordingly. Changes are highlighted in [color].
+
+═══════════════════════════════════════════════════════
+REVIEWER 1 COMMENTS:
+═══════════════════════════════════════════════════════
+
+Comment 1: [Copy exact comment]
+Response: We thank the reviewer for this insightful comment. 
+[Your response - be specific]
+Action taken: [What you changed, with page/line numbers]
+
+Comment 2: [Copy exact comment]
+Response: [Your response]
+Action taken: [What you changed]
+
+═══════════════════════════════════════════════════════
+REVIEWER 2 COMMENTS:
+═══════════════════════════════════════════════════════
+
+Comment 1: [Copy exact comment]
+Response: [Your response]
+Action taken: [What you changed]
+
+═══════════════════════════════════════════════════════
+EDITOR COMMENTS:
+═══════════════════════════════════════════════════════
+
+[Address each editor comment similarly]
+
+We believe these revisions have significantly improved the manuscript 
+and hope it is now suitable for publication in [Journal Name].
+
+Sincerely,
+[Authors]
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('review')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('review','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Reporting Guidelines by Study Type</h4>
+    <div class="layman-box">
+      <h4>Which Checklist to Use:</h4>
+      <ul style="margin-left:18px;line-height:2;font-size:12px">
+        <li><b>Randomized Trial (RCT):</b> CONSORT 2010</li>
+        <li><b>Systematic Review:</b> PRISMA 2020</li>
+        <li><b>Observational Study:</b> STROBE</li>
+        <li><b>Diagnostic Study:</b> STARD</li>
+        <li><b>Case Report:</b> CARE</li>
+        <li><b>Qualitative Research:</b> COREQ</li>
+        <li><b>Quality Improvement:</b> SQUIRE</li>
+        <li><b>Economic Evaluation:</b> CHEERS</li>
+        <li><b>AI Clinical Trial:</b> CONSORT-AI</li>
+        <li><b>AI Prediction Model:</b> TRIPOD+AI</li>
+        <li><b>Medical Device:</b> IDEAL</li>
+        <li><b>Pilot Study:</b> Pilot & Feasibility Guidelines</li>
+      </ul>
+      <p style="margin-top:10px;font-size:11px"><b>Download checklists:</b> <a href="https://www.equator-network.org/" target="_blank">EQUATOR Network</a></p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: VIVA/DEFENSE (NEW!) ============ -->
+<div id="tab-viva" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#fae8ff,#f5d0fe);border:2px solid #a855f7">
+  <h2>🎤 Viva Voce & Thesis Defense Preparation</h2>
+  <p class="sub">Complete guide to ace your thesis defense, PhD viva, or research presentation</p>
+
+  <div class="review-section">
+    <h4>📋 Presentation Structure Template</h4>
+    <div class="template-box">
+      <pre>
+THESIS DEFENSE PRESENTATION (20-30 minutes)
+
+SLIDE 1: TITLE SLIDE (30 sec)
+- Title
+- Your name
+- Guide/supervisor name
+- Institution
+- Date
+
+SLIDE 2: OUTLINE (15 sec)
+- Brief roadmap of presentation
+
+SLIDE 3-4: INTRODUCTION & BACKGROUND (3-4 min)
+- What is the problem?
+- Why is it important?
+- Current state of knowledge
+- Research gap
+- Your research question/aim
+
+SLIDE 5: OBJECTIVES (1 min)
+- Primary objective
+- Secondary objectives
+- Hypothesis (if applicable)
+
+SLIDE 6-7: LITERATURE REVIEW (2-3 min)
+- Key studies (only most relevant)
+- What they found
+- What they missed (gap)
+
+SLIDE 8-9: METHODOLOGY (4-5 min)
+- Study design
+- Participants/sample
+- Intervention/exposure
+- Outcome measures
+- Statistical analysis
+- Ethics
+
+SLIDE 10-14: RESULTS (8-10 min)
+- Participant flow
+- Baseline characteristics
+- Primary outcomes
+- Secondary outcomes
+- Use clear figures/tables
+- Highlight key findings
+
+SLIDE 15-16: DISCUSSION (3-4 min)
+- What did you find?
+- How does it compare to existing literature?
+- Why might your results be different?
+- Clinical/practical implications
+
+SLIDE 17: STRENGTHS & LIMITATIONS (2 min)
+- What you did well
+- Honest limitations
+- How limitations affect interpretation
+
+SLIDE 18: CONCLUSIONS (1-2 min)
+- Main take-home message (3 points max)
+- Don't overstate
+- Be clear and confident
+
+SLIDE 19: RECOMMENDATIONS (1 min)
+- For practice
+- For future research
+- For policy (if applicable)
+
+SLIDE 20: ACKNOWLEDGMENTS (30 sec)
+- Funding sources
+- Collaborators
+- Participants
+- Thank examiners
+
+SLIDE 21: QUESTIONS? (Leave up during Q&A)
+- "Thank you. I welcome your questions."
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('viva')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('viva','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Common Viva Questions & How to Answer</h4>
+    <div class="layman-box">
+      <h4>Prepare Answers for These Questions:</h4>
+      <ol style="margin-left:18px;line-height:2.2;font-size:12px">
+        <li><b>"Summarize your thesis in 2 minutes"</b> → Practice this! Focus on gap, method, key finding, implication</li>
+        <li><b>"Why did you choose this topic?"</b> → Personal motivation + scientific gap</li>
+        <li><b>"What is the research gap?"</b> → Be specific about what was missing</li>
+        <li><b>"Why this methodology?"</b> → Justify design choices, mention alternatives considered</li>
+        <li><b>"What are the limitations?"</b> → Be honest, show you understand impact</li>
+        <li><b>"How does your work contribute?"</b> → Theoretical + practical contributions</li>
+        <li><b>"What would you do differently?"</b> → Shows critical thinking</li>
+        <li><b>"How does this fit with existing literature?"</b> → Compare with 3-5 key studies</li>
+        <li><b>"What are the implications for practice?"</b> → Be specific, actionable</li>
+        <li><b>"What future research do you recommend?"</b> → Logical next steps from your limitations</li>
+        <li><b>"Define [key term]"</b> → Know your core concepts cold</li>
+        <li><b>"Explain [statistical method]"</b> → Know why you used it, assumptions, alternatives</li>
+        <li><b>"What was the most challenging part?"</b> → Shows problem-solving</li>
+        <li><b>"How has this research changed your thinking?"</b> → Personal growth + insights</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>✅ Viva Preparation Checklist</h4>
+    <div class="checklist">
+      <ul>
+        <li>Re-read entire thesis 2-3 times before viva</li>
+        <li>Know every reference in your bibliography</li>
+        <li>Prepare 2-minute summary (practice aloud)</li>
+        <li>Prepare 5-minute summary (practice aloud)</li>
+        <li>Anticipate 20+ questions and prepare answers</li>
+        <li>Know strengths and limitations inside out</li>
+        <li>Review all figures/tables - can explain each</li>
+        <li>Know statistical methods and why you chose them</li>
+        <li>Can explain methodology to a non-expert</li>
+        <li>Can compare your work with 5+ key studies</li>
+        <li>Know implications for practice and research</li>
+        <li>Prepare questions to ask examiners</li>
+        <li>Do mock viva with colleagues/supervisor</li>
+        <li>Check logistics (room, time, technology)</li>
+        <li>Prepare backup copies of presentation</li>
+        <li>Get good sleep night before</li>
+        <li>Dress professionally</li>
+        <li>Arrive 15 minutes early</li>
+        <li>Bring water and notes</li>
+        <li>Remember: it's a conversation, not interrogation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📋 Presentation Design Guidelines</h4>
+    <div class="layman-box">
+      <h4>Slide Design Rules:</h4>
+      <ul style="margin-left:18px;line-height:2;font-size:12px">
+        <li><b>6x6 rule:</b> Max 6 bullets, max 6 words per bullet</li>
+        <li><b>One idea per slide</b></li>
+        <li><b>Font size:</b> Minimum 24pt for text, 36pt for titles</li>
+        <li><b>High contrast:</b> Dark text on light background</li>
+        <li><b>Use visuals:</b> Graphs > Tables > Text</li>
+        <li><b>Consistent design:</b> Same fonts, colors, layout</li>
+        <li><b>Animate sparingly:</b> Only to reveal information step-by-step</li>
+        <li><b>Test on projector:</b> Colors may look different</li>
+        <li><b>Backup plan:</b> PDF version, USB drive, email to self</li>
+        <li><b>Practice timing:</b> 1-2 minutes per slide</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: EXTRACT ============ -->
+<div id="tab-extract" class="tab-content">
+<div class="card">
+  <h2>📊 Data Extraction & Report Generator</h2>
+  <p class="sub">Extract data, identify gaps, generate reports</p>
+  
+  <div class="review-section">
+    <h4>📄 Article Details</h4>
+    <label>Title:</label><input type="text" id="art-title">
+    <label>Authors:</label><input type="text" id="art-authors">
+    <label>Journal:</label><input type="text" id="art-journal">
+    <label>Year:</label><input type="number" id="art-year">
+    <label>DOI:</label><input type="text" id="art-doi">
+  </div>
+
+  <div class="review-section">
+    <h4>🔬 Study Details</h4>
+    <label>Study Design:</label><input type="text" id="study-design">
+    <label>Sample Size:</label><input type="text" id="study-sample">
+    <label>Key Findings:</label><textarea id="study-findings"></textarea>
+    <label>Limitations:</label><textarea id="study-limits"></textarea>
+  </div>
+
+  <div class="review-section">
+    <h4>🎯 Research Gaps</h4>
+    <label>Knowledge Gap:</label><textarea id="gap-knowledge"></textarea>
+    <label>Methodological Gap:</label><textarea id="gap-method"></textarea>
+    <label>Population Gap:</label><textarea id="gap-population"></textarea>
+  </div>
+
+  <div class="review-section">
+    <h4>💡 Future Research</h4>
+    <label>Suggested Next Study:</label><textarea id="suggest-next"></textarea>
+    <label>Long-term Agenda:</label><textarea id="suggest-longterm"></textarea>
+  </div>
+
+  <button class="btn btn-success" onclick="generateReport()">📄 Generate Report</button>
+  <button class="btn btn-warning" onclick="downloadReport('txt')">📥 Download TXT</button>
+  <button class="btn btn-warning" onclick="downloadReport('html')">📥 Download HTML</button>
+  
+  <div id="reportOutput" class="report-output" style="display:none"></div>
+</div>
+</div>
+
+<!-- ============ TAB: TEMPLATES (NEW!) ============ -->
+<div id="tab-templates" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b">
+  <h2>📋 Research Templates Library</h2>
+  <p class="sub">Download ready-to-use templates for every stage of research</p>
+
+  <div class="review-section">
+    <h4>📝 Writing Templates</h4>
+    <div class="grid grid-2">
+      <div class="template-box">
+        <h4>Research Proposal Template</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('proposal','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Literature Review Template</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('litreview','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Systematic Review Protocol</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('protocol','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Case Report Template</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('casereport','txt')">📥 Download</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>📊 Data & Analysis Templates</h4>
+    <div class="grid grid-2">
+      <div class="template-box">
+        <h4>Data Collection Form</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('datacollection','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Statistical Analysis Plan</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('statsplan','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Results Table Template</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('results','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Figure Legend Template</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('figurelegend','txt')">📥 Download</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>🎤 Presentation Templates</h4>
+    <div class="grid grid-2">
+      <div class="template-box">
+        <h4>Thesis Defense Outline</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('defense','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Conference Presentation</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('conference','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Poster Presentation</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('poster','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Research Seminar</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('seminar','txt')">📥 Download</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h4>⚖️ Legal & Administrative Templates</h4>
+    <div class="grid grid-2">
+      <div class="template-box">
+        <h4>Ethics Application</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('ethics','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Consent Form Template</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('consent','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Copyright Permission Request</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('copyright','txt')">📥 Download</button>
+      </div>
+      <div class="template-box">
+        <h4>Collaboration Agreement</h4>
+        <button class="btn btn-primary" onclick="downloadTemplate('collab','txt')">📥 Download</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: LAYMAN'S GUIDE (NEW!) ============ -->
+<div id="tab-layman" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);border:2px solid #2563eb">
+  <h2>👤 Layman's Guide to Research</h2>
+  <p class="sub">Understanding research without the jargon - for everyone</p>
+
+  <div class="layman-box">
+    <h4>🔬 What is Research? (Simple Terms)</h4>
+    <p style="font-size:13px;line-height:1.8">
+      Research is simply <b>asking questions and finding answers in a careful, organized way</b>.<br><br>
+      Think of it like being a detective: You have a mystery (question), you gather clues (data), 
+      you examine the clues carefully (analysis), and you solve the mystery (conclusion).<br><br>
+      <b>Example:</b> "Does exercise help back pain?" → You find people with back pain, some exercise, 
+      some don't, you measure their pain after 3 months, and you see who got better. That's research!
+    </p>
+  </div>
+
+  <div class="layman-box">
+    <h4>📚 Types of Research Studies (Explained Simply)</h4>
+    <ul style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li><b>Randomized Trial (RCT):</b> Like flipping a coin to decide who gets treatment. Fairest way to test if something works.</li>
+      <li><b>Observational Study:</b> Watching what happens naturally without interfering. Like watching birds without feeding them.</li>
+      <li><b>Systematic Review:</b> Collecting ALL studies on a topic and combining their findings. Like reading all reviews before buying a product.</li>
+      <li><b>Case Report:</b> Detailed story of one patient's experience. Useful for rare conditions.</li>
+      <li><b>Survey:</b> Asking lots of people questions to find patterns. Like a poll.</li>
+      <li><b>Lab Study:</b> Testing things in controlled conditions (test tubes, cells, animals). First step before human studies.</li>
+    </ul>
+  </div>
+
+  <div class="layman-box">
+    <h4>📊 Understanding Research Results (No Math Required)</h4>
+    <ul style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li><b>P-value:</b> Tells you if results are likely real or just luck. P < 0.05 means "probably real"</li>
+      <li><b>Confidence Interval:</b> Range where true answer probably lies. Narrower = more precise</li>
+      <li><b>Effect Size:</b> How big the difference is. Small/Medium/Large</li>
+      <li><b>Sample Size:</b> How many people studied. More people = more reliable</li>
+      <li><b>Statistical Significance:</b> Results are probably not due to chance</li>
+      <li><b>Clinical Significance:</b> Results actually matter for patients (different from statistical!)</li>
+    </ul>
+  </div>
+
+  <div class="layman-box">
+    <h4>🎯 How to Read a Research Paper (Step-by-Step)</h4>
+    <ol style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li><b>Read the Title:</b> What is this about?</li>
+      <li><b>Read the Abstract:</b> Quick summary - aim, methods, results, conclusion</li>
+      <li><b>Check the Conclusion:</b> What did they find? (Skip to end if confused)</li>
+      <li><b>Look at Figures/Tables:</b> Visual summary of results</li>
+      <li><b>Read the Discussion:</b> What does it mean? Limitations?</li>
+      <li><b>Check Methods (if needed):</b> How did they do it? Is it trustworthy?</li>
+      <li><b>Look at References:</b> What other research supports this?</li>
+    </ol>
+  </div>
+
+  <div class="layman-box">
+    <h4>⚠️ Red Flags: When to Be Skeptical</h4>
+    <ul style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li>❌ "Miracle cure" or "Breakthrough" in title</li>
+      <li>❌ Very small sample size (less than 30 people)</li>
+      <li>❌ Study done on animals/cells but claims human benefits</li>
+      <li>❌ No comparison group</li>
+      <li>❌ Funded by company selling the product</li>
+      <li>❌ Published in unknown journal (check if indexed in PubMed)</li>
+      <li>❌ Results sound too good to be true</li>
+      <li>❌ Authors claim "proven" from one study</li>
+      <li>❌ No mention of limitations</li>
+      <li>❌ Published very quickly without peer review</li>
+    </ul>
+  </div>
+
+  <div class="layman-box">
+    <h4>✅ Green Flags: Trustworthy Research</h4>
+    <ul style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li>✓ Published in well-known journal (NEJM, Lancet, JAMA, BMJ)</li>
+      <li>✓ Large sample size (hundreds or thousands)</li>
+      <li>✓ Randomized controlled trial (for treatment studies)</li>
+      <li>✓ Peer-reviewed (other experts checked it)</li>
+      <li>✓ Replicated by other researchers</li>
+      <li>✓ Authors disclose conflicts of interest</li>
+      <li>✓ Limitations clearly stated</li>
+      <li>✓ Registered in clinical trials database before starting</li>
+      <li>✓ Follows reporting guidelines (CONSORT, PRISMA, etc.)</li>
+      <li>✓ Cautious conclusions ("suggests" not "proves")</li>
+    </ul>
+  </div>
+
+  <div class="layman-box">
+    <h4>🔍 How to Find Reliable Health Information</h4>
+    <ol style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li><b>Start with guidelines:</b> WHO, CDC, professional societies</li>
+      <li><b>Use trusted sources:</b> PubMed, Cochrane, government health sites</li>
+      <li><b>Check the date:</b> Medical knowledge changes - look for recent info</li>
+      <li><b>Look for systematic reviews:</b> They combine all evidence</li>
+      <li><b>Avoid:</b> Blogs, social media, anecdotal stories as primary sources</li>
+      <li><b>Ask your doctor:</b> They can help interpret research for you</li>
+      <li><b>Be skeptical of "one study says":</b> Look for consensus</li>
+    </ol>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: INNOVATION HUB (NEW!) ============ -->
+<div id="tab-innovation" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#fae8ff,#f5d0fe);border:2px solid #a855f7">
+  <h2>🚀 Innovation Hub: From Research to Real-World Impact</h2>
+  <p class="sub">For entrepreneurs, startups, inventors, and anyone turning ideas into reality</p>
+
+  <div class="innovation-box">
+    <h4>💡 From Research to Product: The Journey</h4>
+    <ol style="margin-left:18px;line-height:2.2;font-size:13px">
+      <li><b>Identify Problem:</b> What real-world problem needs solving?</li>
+      <li><b>Research Evidence:</b> What does science say about this problem?</li>
+      <li><b>Gap Analysis:</b> What's missing in current solutions?</li>
+      <li><b>Idea Generation:</b> Brainstorm possible solutions</li>
+      <li><b>Feasibility Check:</b> Can it be done? Technical, financial, regulatory</li>
+      <li><b>Prototype:</b> Build minimum viable product (MVP)</li>
+      <li><b>Test:</b> Pilot with real users, gather feedback</li>
+      <li><b>Iterate:</b> Improve based on feedback</li>
+      <li><b>Validate:</b> Clinical trials or user studies</li>
+      <li><b>Regulatory Approval:</b> FDA/CE/CDSCO if medical device</li>
+      <li><b>Manufacturing:</b> Scale up production</li>
+      <li><b>Market Launch:</b> Go to market</li>
+      <li><b>Monitor:</b> Track outcomes, continue improvement</li>
+    </ol>
+  </div>
+
+  <div class="innovation-box">
+    <h4>📋 Startup Checklist</h4>
+    <div class="checklist">
+      <ul>
+        <li>Validated problem exists (customer interviews)</li>
+        <li>Market size is sufficient (TAM/SAM/SOM analysis)</li>
+        <li>Unique value proposition defined</li>
+        <li>Competitive landscape analyzed</li>
+        <li>Business model canvas completed</li>
+        <li>Intellectual property strategy (patent/trademark)</li>
+        <li>Regulatory pathway identified (if applicable)</li>
+        <li>Prototype/MVP built and tested</li>
+        <li>Early adopters identified and engaged</li>
+        <li>Funding strategy (bootstrapping/angels/VC/grants)</li>
+        <li>Team assembled with complementary skills</li>
+        <li>Legal structure established (LLC/Pvt Ltd)</li>
+        <li>Advisory board formed</li>
+        <li>Go-to-market strategy defined</li>
+        <li>Key metrics identified (KPIs)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="innovation-box">
+    <h4>📋 Business Model Canvas Template</h4>
+    <div class="template-box">
+      <pre>
+BUSINESS MODEL CANVAS
+
+1. VALUE PROPOSITION
+   What problem are you solving?
+   What value do you deliver?
+   Why choose you over alternatives?
+
+2. CUSTOMER SEGMENTS
+   Who are your target customers?
+   What are their needs/pains?
+   How do you segment them?
+
+3. CHANNELS
+   How do you reach customers?
+   (Website, sales team, partners, etc.)
+
+4. CUSTOMER RELATIONSHIPS
+   How do you get, keep, grow customers?
+   (Personal assistance, self-service, etc.)
+
+5. REVENUE STREAMS
+   How do you make money?
+   (Subscription, one-time, licensing, etc.)
+
+6. KEY RESOURCES
+   What assets do you need?
+   (Physical, intellectual, human, financial)
+
+7. KEY ACTIVITIES
+   What must you do to deliver value?
+   (Production, problem-solving, platform)
+
+8. KEY PARTNERSHIPS
+   Who helps you deliver value?
+   (Suppliers, partners, alliances)
+
+9. COST STRUCTURE
+   What are your major costs?
+   (Fixed, variable, key expenses)
+      </pre>
+      <button class="btn btn-primary" onclick="copyTemplate('business')">📋 Copy</button>
+      <button class="btn btn-success" onclick="downloadTemplate('business','txt')">📥 Download</button>
+    </div>
+  </div>
+
+  <div class="innovation-box">
+    <h4>📋 Patent Application Guide (Simplified)</h4>
+    <div class="layman-box">
+      <h4>Steps to Patent Your Invention:</h4>
+      <ol style="margin-left:18px;line-height:2.2;font-size:13px">
+        <li><b>Document everything:</b> Keep detailed records of invention process</li>
+        <li><b>Search existing patents:</b> Make sure it's novel (Google Patents, USPTO)</li>
+        <li><b>Keep it secret:</b> Don't publish or disclose before filing</li>
+        <li><b>Write patent application:</b> Hire patent attorney (recommended)</li>
+        <li><b>File provisional patent:</b> Gives you 12 months protection, cheaper</li>
+        <li><b>File complete patent:</b> Within 12 months of provisional</li>
+        <li><b>Examination:</b> Patent office reviews (can take 2-5 years)</li>
+        <li><b>Respond to objections:</b> Work with attorney</li>
+        <li><b>Grant:</b> If approved, you get patent (20 years protection)</li>
+        <li><b>Maintain:</b> Pay maintenance fees periodically</li>
+      </ol>
+      <p style="margin-top:10px;font-size:11px"><b>Cost:</b> ₹50,000 - ₹3,00,000+ depending on complexity and attorney fees</p>
+    </div>
+  </div>
+
+  <div class="innovation-box">
+    <h4>📋 Funding Sources for Research & Innovation</h4>
+    <div class="grid grid-2">
+      <div>
+        <h4 style="font-size:13px;margin-bottom:8px">🇮🇳 India</h4>
+        <ul style="margin-left:18px;line-height:2;font-size:11px">
+          <li>DBT (Biotechnology)</li>
+          <li>DST (Science & Technology)</li>
+          <li>ICMR (Medical Research)</li>
+          <li>CSIR (Industrial Research)</li>
+          <li>BIRAC (Biotech Industry)</li>
+          <li>NIF (Innovation Foundation)</li>
+          <li>Startup India</li>
+          <li>AIM (Atal Innovation Mission)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:13px;margin-bottom:8px">🌍 International</h4>
+        <ul style="margin-left:18px;line-height:2;font-size:11px">
+          <li>WHO TDR (Tropical Diseases)</li>
+          <li>Bill & Melinda Gates Foundation</li>
+          <li>Wellcome Trust</li>
+          <li>NIH (USA)</li>
+          <li>Horizon Europe (EU)</li>
+          <li>Grand Challenges</li>
+          <li>Grand Challenges India</li>
+          <li>Grand Challenges Canada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ TAB: CHECKLISTS (NEW!) ============ -->
+<div id="tab-checklist" class="tab-content">
+
+<div class="card" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0);border:2px solid #16a34a">
+  <h2>✅ Master Checklists for Every Research Stage</h2>
+  <p class="sub">Print these checklists and use them throughout your research journey</p>
+
+  <div class="checklist">
+    <h4>📋 Before Starting Research</h4>
+    <ul>
+      <li>Research question is clear and specific</li>
+      <li>Literature review completed (know the gap)</li>
+      <li>Study design chosen and justified</li>
+      <li>Sample size calculated (power analysis)</li>
+      <li>Ethics approval obtained</li>
+      <li>Registration completed (CTRI/ClinicalTrials.gov)</li>
+      <li>Data collection tools validated</li>
+      <li>Statistical analysis plan written</li>
+      <li>Team roles and responsibilities defined</li>
+      <li>Budget and timeline established</li>
+      <li>Backup plan for potential problems</li>
+      <li>Informed consent forms ready</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <h4>📋 During Data Collection</h4>
+    <ul>
+      <li>Following protocol exactly</li>
+      <li>Recording data consistently</li>
+      <li>Quality checks performed regularly</li>
+      <li>Adverse events documented</li>
+      <li>Protocol deviations recorded</li>
+      <li>Participant retention monitored</li>
+      <li>Data entered in secure system</li>
+      <li>Regular team meetings held</li>
+      <li>Problems addressed promptly</li>
+      <li>Interim analysis (if planned)</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <h4>📋 During Data Analysis</h4>
+    <ul>
+      <li>Data cleaned and checked for errors</li>
+      <li>Missing data handled appropriately</li>
+      <li>Assumptions of statistical tests verified</li>
+      <li>Analysis follows pre-specified plan</li>
+      <li>Sensitivity analyses performed</li>
+      <li>Subgroup analyses (if planned)</li>
+      <li>Results double-checked</li>
+      <li>Figures and tables clear and accurate</li>
+      <li>Statistical consultant reviewed (if needed)</li>
+      <li>Analysis reproducible (code/data saved)</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <h4>📋 Before Writing Manuscript</h4>
+    <ul>
+      <li>Target journal selected</li>
+      <li>Journal guidelines read carefully</li>
+      <li>Reporting guideline chosen (CONSORT/PRISMA/etc.)</li>
+      <li>Reporting checklist completed</li>
+      <li>All authors agree on key messages</li>
+      <li>Figures and tables finalized</li>
+      <li>References organized (reference manager)</li>
+      <li>Word count within limits</li>
+      <li>Conflict of interest forms ready</li>
+      <li>Author contributions defined (ICMJE)</li>
+      <li>Acknowledgments prepared</li>
+      <li>Cover letter drafted</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <h4>📋 Before Submission</h4>
+    <ul>
+      <li>Manuscript proofread (by all authors)</li>
+      <li>English editing (if needed)</li>
+      <li>All figures high resolution (300 DPI)</li>
+      <li>All tables formatted correctly</li>
+      <li>References in correct format</li>
+      <li>Supplementary materials prepared</li>
+      <li>Cover letter finalized</li>
+      <li>Suggested reviewers identified</li>
+      <li>All required forms completed</li>
+      <li>Corresponding author confirmed</li>
+      <li>All authors approved final version</li>
+      <li>Submission system tested</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <h4>📋 After Acceptance</h4>
+    <ul>
+      <li>Copyright transfer form signed</li>
+      <li>Page proofs checked carefully</li>
+      <li>Article processing charges paid (if OA)</li>
+      <li>ORCID linked to publication</li>
+      <li>Publication shared on social media</li>
+      <li>Added to institutional repository</li>
+      <li>Shared with co-authors</li>
+      <li>Updated CV/publication list</li>
+      <li>Reported to funding agency</li>
+      <li>Celebrated! 🎉</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <h4>📋 For Ethical Research</h4>
+    <ul>
+      <li>Respect for persons (autonomy, consent)</li>
+      <li>Beneficence (maximize benefits)</li>
+      <li>Non-maleficence (minimize harm)</li>
+      <li>Justice (fair distribution of burdens/benefits)</li>
+      <li>Privacy and confidentiality protected</li>
+      <li>Vulnerable populations given extra protection</li>
+      <li>Conflicts of interest disclosed</li>
+      <li>Data stored securely</li>
+      <li>Results shared with participants (if appropriate)</li>
+      <li>Research benefits society</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="card" style="text-align:center;background:#1e293b;color:#fff">
+  <p style="font-size:12px;margin-bottom:6px"><b>Global Medical Research Portal — Complete Researcher's Toolkit</b></p>
+  <p style="font-size:10px;opacity:.8">For Researchers • Entrepreneurs • Startups • Students • Every Human Being</p>
+  <p style="font-size:10px;opacity:.8;margin-top:6px">© 2024 • Evidence-Based • Practical • Accessible</p>
+</div>
+
+</div>
+
+<script>
+// ========== TAB SWITCHING ==========
+function showMainTab(tab, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ========== SEARCH ==========
+function executeSearch() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) { alert('Please enter a search term'); return; }
+  const results = document.getElementById('searchResults');
+  results.innerHTML = '<h3 style="margin:12px 0 8px">🔎 Search Results for: "' + query + '"</h3>';
+  const encoded = encodeURIComponent(query);
+  const dbs = [
+    {name:'PubMed',url:'https://pubmed.ncbi.nlm.nih.gov/?term='+encoded},
+    {name:'Google Scholar',url:'https://scholar.google.com/scholar?q='+encoded},
+    {name:'Cochrane',url:'https://www.cochranelibrary.com/search?searchBy=1&searchText='+encoded},
+    {name:'ClinicalTrials.gov',url:'https://clinicaltrials.gov/search?term='+encoded},
+    {name:'Semantic Scholar',url:'https://www.semanticscholar.org/search?q='+encoded}
+  ];
+  dbs.forEach(db => {
+    results.innerHTML += `<div class="result"><h4>${db.name}</h4><p>Search "${query}" in ${db.name}</p><a href="${db.url}" target="_blank">Open ${db.name} →</a></div>`;
+  });
+}
+
+function searchAllDatabases() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) { alert('Please enter a search term'); return; }
+  if (!confirm('This will open multiple tabs. Continue?')) return;
+  const encoded = encodeURIComponent(query);
+  window.open('https://pubmed.ncbi.nlm.nih.gov/?term='+encoded,'_blank');
+  window.open('https://scholar.google.com/scholar?q='+encoded,'_blank');
+  window.open('https://www.cochranelibrary.com/search?searchBy=1&searchText='+encoded,'_blank');
+}
+
+// ========== REPORT GENERATION ==========
+function generateReport() {
+  const title = document.getElementById('art-title').value || 'Untitled';
+  const authors = document.getElementById('art-authors').value || 'Unknown';
+  const journal = document.getElementById('art-journal').value || 'Unknown';
+  const year = document.getElementById('art-year').value || 'Unknown';
+  const doi = document.getElementById('art-doi').value || 'N/A';
+  const design = document.getElementById('study-design').value || 'N/A';
+  const sample = document.getElementById('study-sample').value || 'N/A';
+  const findings = document.getElementById('study-findings').value || 'N/A';
+  const limits = document.getElementById('study-limits').value || 'N/A';
+  const gapKnowledge = document.getElementById('gap-knowledge').value || 'N/A';
+  const gapMethod = document.getElementById('gap-method').value || 'N/A';
+  const gapPopulation = document.getElementById('gap-population').value || 'N/A';
+  const suggestNext = document.getElementById('suggest-next').value || 'N/A';
+  const suggestLongterm = document.getElementById('suggest-longterm').value || 'N/A';
+  
+  const report = `
+═══════════════════════════════════════════════════════
+RESEARCH EXTRACTION & GAP ANALYSIS REPORT
+Generated: ${new Date().toLocaleString()}
+═══════════════════════════════════════════════════════
+
+📄 ARTICLE DETAILS
+───────────────────────────────────────────────────────
+Title: ${title}
+Authors: ${authors}
+Journal: ${journal} (${year})
+DOI: ${doi}
+Study Design: ${design}
+Sample Size: ${sample}
+
+🔬 KEY FINDINGS
+───────────────────────────────────────────────────────
+${findings}
+
+⚠️ LIMITATIONS
+───────────────────────────────────────────────────────
+${limits}
+
+🎯 IDENTIFIED RESEARCH GAPS
+───────────────────────────────────────────────────────
+
+Knowledge Gap:
+${gapKnowledge}
+
+Methodological Gap:
+${gapMethod}
+
+Population Gap:
+${gapPopulation}
+
+💡 FUTURE RESEARCH SUGGESTIONS
+───────────────────────────────────────────────────────
+
+Immediate Next Study:
+${suggestNext}
+
+Long-term Research Agenda:
+${suggestLongterm}
+
+═══════════════════════════════════════════════════════
+Report generated by Global Medical Research Portal
+Evidence-Based • Practical • Accessible
+═══════════════════════════════════════════════════════`;
+  
+  const output = document.getElementById('reportOutput');
+  output.style.display = 'block';
+  output.innerHTML = '<pre style="white-space:pre-wrap;font-family:inherit">' + report + '</pre>';
+  output.dataset.report = report;
+}
+
+function downloadReport(format) {
+  const output = document.getElementById('reportOutput');
+  let content = output.dataset.report;
+  if (!content) { generateReport(); content = output.dataset.report; }
+  if (!content) { alert('Please generate report first'); return; }
+  
+  let blob, filename;
+  if (format === 'txt') {
+    blob = new Blob([content], {type: 'text/plain'});
+    filename = 'Research_Report_' + Date.now() + '.txt';
+  } else if (format === 'html') {
+    const html = `<!DOCTYPE html><html><head><title>Research Report</title><style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:20px;line-height:1.6}h1{color:#1e40af}pre{background:#f8fafc;padding:20px;border-radius:8px;white-space:pre-wrap;border:2px solid #e2e8f0}</style></head><body><h1>📊 Research Report</h1><pre>${content.replace(/</g,'&lt;')}</pre></body></html>`;
+    blob = new Blob([html], {type: 'text/html'});
+    filename = 'Research_Report_' + Date.now() + '.html';
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ========== TEMPLATE FUNCTIONS ==========
+const templates = {
+  copyright: `SUBJECT: Request for Permission to Use Published Research\n\nDear [Publisher/Author Name],\n\nI am writing to request permission to use the following published work:\n\nARTICLE DETAILS:\n- Title: [Full article title]\n- Authors: [Author names]\n- Journal: [Journal name]\n- Volume/Issue/Pages: [Vol(Issue):Pages]\n- DOI: [DOI number]\n- Publication Date: [Date]\n\nINTENDED USE:\n- Purpose: [Research/Education/Commercial/Non-profit]\n- Type of use: [Reproduce/Adapt/Translate/Distribute]\n- Portion to be used: [Abstract/Full article/Figures/Tables/Data]\n- Distribution method: [Print/Digital/Presentation/Publication]\n- Expected audience size: [Number]\n- Duration of use: [Time period]\n\nREQUESTER DETAILS:\n- Name: [Your name]\n- Affiliation: [Institution/Organization]\n- Contact: [Email/Phone]\n- Project: [Project name if applicable]\n\nI confirm that:\n✓ Proper attribution will be given\n✓ Use complies with fair use/fair dealing principles\n✓ No commercial gain without separate agreement\n✓ Original work will not be altered without permission\n\nPlease let me know:\n1. If permission is granted\n2. Any fees or conditions\n3. Required attribution format\n4. Any restrictions\n\nThank you for your consideration.\n\nSincerely,\n[Your Name]\n[Date]`,
+  
+  manuscript: `MANUSCRIPT STRUCTURE (IMRaD Format)\n\nTITLE PAGE:\n- Title: [Clear, concise, informative]\n- Authors: [Full names, affiliations]\n- Corresponding author: [Name, email, phone]\n- Word count: [Abstract: 250, Main: 3000-5000]\n- Keywords: [5-7 MeSH terms]\n\nABSTRACT (Structured):\n- Background: [2-3 sentences]\n- Methods: [3-4 sentences]\n- Results: [4-5 sentences]\n- Conclusion: [2-3 sentences]\n\nMAIN TEXT:\n1. INTRODUCTION (500-800 words)\n2. METHODS (800-1500 words)\n3. RESULTS (800-1200 words)\n4. DISCUSSION (1000-1500 words)\n\nREFERENCES:\n- 30-50 recent, relevant references\n\nFIGURES & TABLES:\n- High resolution (300 DPI)\n- Clear legends`,
+  
+  cover: `[Date]\n\nEditor-in-Chief\n[Journal Name]\n\nDear Editor,\n\nWe are pleased to submit our manuscript entitled "[Title]" for consideration for publication in [Journal Name].\n\nBRIEF SUMMARY:\n[2-3 sentences about what you did and found]\n\nNOVELTY & SIGNIFICANCE:\n[Why is this important? What gap does it fill?]\n\nFIT WITH JOURNAL:\n[Why is this journal the right home for this work?]\n\nSTATEMENTS:\n✓ This manuscript is original and not under consideration elsewhere\n✓ All authors have approved the final version\n✓ Conflicts of interest: [None / Describe]\n✓ Funding: [Source or "None"]\n✓ Ethics approval: [Committee name, reference number]\n\nSUGGESTED REVIEWERS:\n1. [Name, Institution, Email]\n2. [Name, Institution, Email]\n3. [Name, Institution, Email]\n\nThank you for considering our submission.\n\nSincerely,\n[Corresponding Author Name]\n[Affiliation]\n[Email]`,
+  
+  viva: `THESIS DEFENSE PRESENTATION OUTLINE\n\nSLIDE 1: TITLE (30 sec)\nSLIDE 2: OUTLINE (15 sec)\nSLIDE 3-4: INTRODUCTION (3-4 min)\nSLIDE 5: OBJECTIVES (1 min)\nSLIDE 6-7: LITERATURE REVIEW (2-3 min)\nSLIDE 8-9: METHODOLOGY (4-5 min)\nSLIDE 10-14: RESULTS (8-10 min)\nSLIDE 15-16: DISCUSSION (3-4 min)\nSLIDE 17: STRENGTHS & LIMITATIONS (2 min)\nSLIDE 18: CONCLUSIONS (1-2 min)\nSLIDE 19: RECOMMENDATIONS (1 min)\nSLIDE 20: ACKNOWLEDGMENTS (30 sec)\nSLIDE 21: QUESTIONS?\n\nTotal: 20-30 minutes`,
+  
+  business: `BUSINESS MODEL CANVAS\n\n1. VALUE PROPOSITION\n   What problem are you solving?\n   What value do you deliver?\n\n2. CUSTOMER SEGMENTS\n   Who are your target customers?\n\n3. CHANNELS\n   How do you reach customers?\n\n4. CUSTOMER RELATIONSHIPS\n   How do you get, keep, grow customers?\n\n5. REVENUE STREAMS\n   How do you make money?\n\n6. KEY RESOURCES\n   What assets do you need?\n\n7. KEY ACTIVITIES\n   What must you do to deliver value?\n\n8. KEY PARTNERSHIPS\n   Who helps you deliver value?\n\n9. COST STRUCTURE\n   What are your major costs?`
+};
+
+function copyTemplate(type) {
+  const text = templates[type] || 'Template not found';
+  navigator.clipboard.writeText(text).then(() => {
+    alert('✅ Template copied to clipboard!');
+  });
+}
+
+function downloadTemplate(type, format) {
+  const text = templates[type] || 'Template not found';
+  const blob = new Blob([text], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = type + '_template.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
